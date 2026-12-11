@@ -24,6 +24,30 @@
           "value": "若存在这样的图，其支配多项式的根全为实数，分裂域次数为七，从而给出 Oboudi 猜想的反例。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph gives the constant one and the one-vertex graph gives the indeterminate. Both have trivial Galois group. Omitting a rational linear factor preserves the splitting field.",
+        "correspondence": {
+          "conclusion": "The proposition asks for a graph whose full domination polynomial has rational splitting-field Galois group cyclic of order seven.",
+          "correspondence": "Lean labels the vertices, filters their powerset by exactly the domination predicate and sums the monomials weighted by subset size. Cardinality seven and cyclicity give the stated group type.",
+          "definitions": "Section 4 counts dominating vertex subsets by size. Section 2 takes the automorphisms of the splitting field of the polynomial over the rationals.",
+          "hypotheses": "The finite simple graph may have any vertex count and may be disconnected. The coefficients are viewed over the rationals.",
+          "reviewer": "site-review-7IwUzSLEMfW7WgyYLHb2TbeWXNNMY2WWtiURfv-Zc7Q",
+          "scope": "The authors identify this case in Table 1. A positive realization would answer the broad existential part of Question 4 affirmatively. A negative result for this group would leave the other odd-order cases open.",
+          "source_statement": "Table 1 explicitly isolates the cyclic group of order seven in the domination column within the summary of realizations and open cases. The row specifies one case of Question 4."
+        },
+        "dependencies": "Mathlib provides simple graphs, finite sums, rational polynomials and the splitting-field Galois group. The paper uses Oboudi’s conjecture as a separate premise for its conditional obstruction.",
+        "domains": "The number of vertices is a natural number, the graph is simple and undirected, and the polynomial and its splitting field are considered over the rationals.",
+        "evidence": {
+          "audit_sha256": "66d9757181b5ecf90e8cdb5adba1ae359417a1ec06f794a348e3521d1209ae74",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a5f596ab2464ab1e463dff021ba5bff3b0167dec0398fede704bc9de7875884"
+        },
+        "nonvacuity": "Every graph has a dominating set given by all its vertices. Its unique highest-degree summand makes the resulting polynomial monic and nonzero.",
+        "preparer": "site-publication-f5f4637115c8d46f248105bb66e512d98de026b7",
+        "reviewer": "site-review-7IwUzSLEMfW7WgyYLHb2TbeWXNNMY2WWtiURfv-Zc7Q",
+        "source_sha256": "df507cd0bedc8353750fde1f3edb80f7f1e39f40ccbba8efc4a5285d0ef46e1c",
+        "target_digest": "0ac2c8ae25d680d092de64e87e4a26a209b67466eccf19f8168ec465b9d25607"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "f5f4637115c8d46f248105bb66e512d98de026b7",
         "sha256": "df507cd0bedc8353750fde1f3edb80f7f1e39f40ccbba8efc4a5285d0ef46e1c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0ac2c8ae25d680d092de64e87e4a26a209b67466eccf19f8168ec465b9d25607"
     }
   }
