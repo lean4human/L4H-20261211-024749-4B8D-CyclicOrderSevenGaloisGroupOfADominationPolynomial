@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024749-4B8D-CyclicOrderSevenGaloisGroupOfADominationPolynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G=(V,E)$, a subset $S\\subseteq V$ is dominating if every vertex in $V\\setminus S$ has a neighbor in $S$. Define its domination polynomial by\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ dominates }G}} X^{|S|}.$$\n\nDoes there exist a finite simple graph $G$ whose polynomial $D(G,X)$ has splitting field $L$ over $\\mathbb{Q}$ with $\\operatorname{Gal}(L/\\mathbb{Q})\\cong\\mathbb{Z}/7\\mathbb{Z}$?",
+          "title": "Can a domination polynomial have a cyclic Galois group of order seven?",
+          "value": "A realization would give a graph with a real-rooted domination polynomial and a splitting field of degree seven, providing a counterexample to Oboudi’s conjecture."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 为有限简单图。若 $V\\setminus S$ 中的每个顶点都在 $S$ 中有邻点，则称 $S\\subseteq V$ 为支配集。其支配多项式定义为\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ 为 }G\\text{ 的支配集}}} X^{|S|}.$$\n\n是否存在有限简单图 $G$，使得 $D(G,X)$ 在 $\\mathbb{Q}$ 上的分裂域 $L$ 满足 $\\operatorname{Gal}(L/\\mathbb{Q})\\cong\\mathbb{Z}/7\\mathbb{Z}$？",
+          "title": "支配多项式的伽罗瓦群可以是七阶循环群吗？",
+          "value": "若存在这样的图，其支配多项式的根全为实数，分裂域次数为七，从而给出 Oboudi 猜想的反例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Section 6, Table 1, domination entry for the cyclic group of order seven and accompanying legend, page 17. This is a case of Question 4 in Section 5, page 15.",
+        "path": "README.md",
+        "prior_credit": "Cosme-Álvarez and Zenteno single out the domination case for the cyclic group of order seven in Table 1. Their conditional obstruction in Corollary 5.4 uses Oboudi’s conjecture on graphs whose domination polynomials have only real roots.",
+        "revision": "f5f4637115c8d46f248105bb66e512d98de026b7",
+        "sha256": "df507cd0bedc8353750fde1f3edb80f7f1e39f40ccbba8efc4a5285d0ef46e1c"
+      },
+      "state": "preparing",
+      "target_digest": "0ac2c8ae25d680d092de64e87e4a26a209b67466eccf19f8168ec465b9d25607"
+    }
+  }
 }
