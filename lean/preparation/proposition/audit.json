@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural numbers include zero. The empty graph is considered and yields constant polynomial one. Graphs with several components are also allowed.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The graph chosen by the existential supplies the common vertex set and adjacency relation for the polynomial whose Galois group is tested.",
+      "definitions": "The adjacency relation of a SimpleGraph is symmetric and irreflexive. A proposition describes adjacency, so each pair supports at most one edge.",
+      "dependencies": "Relabeling the vertices by a finite initial segment transports adjacency and dominating subsets together with their sizes.",
+      "hypotheses": "Finiteness and simplicity are the graph assumptions. The vertex count and connectedness are unrestricted.",
+      "nonvacuity": "An edgeless graph is available at each vertex count, so the graph type is inhabited for every choice of size.",
+      "quantifiers": "The existential ranges over all natural vertex counts and graphs on the corresponding finite vertex sets. Relabeling covers every finite graph.",
+      "scope_and_credit": "Section 4 of Cosme-Álvarez and Zenteno fixes the finite simple graph class used for the question in the domination column of Table 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set satisfies the membership disjunct for every vertex. On a nonempty graph the empty subset supplies no required neighbor.",
+      "clause": "dominating-subset",
+      "conclusion": "The filter accepts exactly the dominating subsets specified in the manuscript and the opening definitions of Section 4.",
+      "definitions": "The membership disjunct already holds for vertices in the subset. For an outside vertex the other disjunct imposes adjacency to a member.",
+      "dependencies": "The filter uses the graph adjacency predicate and the full vertex finset. Classical decidability supplies the finite filter in Lean.",
+      "hypotheses": "The powerset of the universal vertex finset restricts candidate subsets to vertices of the graph. The adjacency is that of this same graph.",
+      "nonvacuity": "The full vertex set belongs to the powerset and always passes the filter, so there is at least one summand.",
+      "quantifiers": "Every vertex is tested. A vertex outside the subset must have a neighbor in the subset, and the neighbor may depend on the vertex.",
+      "scope_and_credit": "The opening of Section 4 of the cited paper supplies the domination predicate, and both translations preserve its membership and neighbor conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set supplies the sole summand of maximal degree, including degree zero for the empty graph. A factor given by a power of the indeterminate adds only the rational root zero.",
+      "clause": "entire-domination-polynomial",
+      "conclusion": "The sum gives exactly the domination polynomial in Section 4 and becomes the polynomial used in the Galois group expression.",
+      "definitions": "Each summand has coefficient one. Grouping by cardinality counts the dominating subsets of a given size in the corresponding coefficient.",
+      "dependencies": "This definition uses finite powerset summation, subset cardinality and rational polynomials. Rational linear factors preserve the splitting field.",
+      "hypotheses": "The full filtered powerset supplies the summation domain and the coefficients are viewed in the rational field.",
+      "nonvacuity": "The contribution of the full vertex set makes the polynomial monic and nonzero for each graph.",
+      "quantifiers": "Each dominating vertex subset contributes once to the finite sum with an exponent determined by its own cardinality.",
+      "scope_and_credit": "Section 4 of Cosme-Álvarez and Zenteno counts dominating subsets of each size. The finite sum spells out that same coefficient formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant and rationally split polynomials have trivial Galois group over the rationals, so they cannot satisfy the required order.",
+      "clause": "whole-polynomial-cyclic-order-seven",
+      "conclusion": "The two conjuncts assert the required group type for the entire polynomial. The target states the affirmative existence tested by the open question.",
+      "definitions": "The polynomial Galois group is the group of splitting-field automorphisms fixing the rationals. A group is isomorphic to the cyclic group of order seven exactly when it is cyclic and has cardinality seven.",
+      "dependencies": "Section 2 supplies the splitting-field convention. The conjectural premise of Corollary 5.4 belongs to the conditional obstruction in the paper.",
+      "hypotheses": "The graph and polynomial are those defined by the preceding clauses. The target is unconditional and the base field is rational.",
+      "nonvacuity": "Every domination polynomial specifies a splitting field. The order-seven test is a substantive condition on that finite Galois extension.",
+      "quantifiers": "The graph is existentially quantified. Its full polynomial determines a splitting field up to rational isomorphism and the group type is fixed at cyclic of order seven.",
+      "scope_and_credit": "Cosme-Álvarez and Zenteno single out this domination case in Table 1. Oboudi supplied the conjecture used in the conditional obstruction. Morgan studied the chromatic comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a5f596ab2464ab1e463dff021ba5bff3b0167dec0398fede704bc9de7875884",
+  "repository": "lean4human/L4H-20261211-024749-4B8D-CyclicOrderSevenGaloisGroupOfADominationPolynomial",
+  "reviewer_operation": "site-review-7IwUzSLEMfW7WgyYLHb2TbeWXNNMY2WWtiURfv-Zc7Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sections 2 and 4 supply the definitions of the rational splitting-field Galois group and the domination polynomial. Question 4 and the Table 1 introduction, order-seven domination entry and legend identify the exact scope and its conditional obstruction. The four clauses cover the unrestricted finite simple graph, the domination predicate, the whole polynomial and the order-seven cyclic group. The Lean target states the affirmative existence proposition without assuming the conjecture used in the published obstruction.",
+  "source_digest": "df507cd0bedc8353750fde1f3edb80f7f1e39f40ccbba8efc4a5285d0ef46e1c",
+  "target_id": "proposition"
+}

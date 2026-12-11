@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph is finite and undirected, with no loops or parallel edges. Any number of vertices is allowed, and the graph may be disconnected.",
+      "id": "finite-simple-graph",
+      "lean_fragment": "exact ∃ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a subset $S\\subseteq V$ is dominating if every vertex in $V\\setminus S$ has a neighbor in $S$.",
+      "id": "dominating-subset",
+      "lean_fragment": "(fun S => ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ dominates }G}} X^{|S|}.$$",
+      "id": "entire-domination-polynomial",
+      "lean_fragment": "let p : Polynomial ℚ :=\n      ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset.filter\n        (fun S => ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w),\n        (Polynomial.X : Polynomial ℚ) ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite simple graph $G$ whose polynomial $D(G,X)$ has splitting field $L$ over $\\mathbb{Q}$ with $\\operatorname{Gal}(L/\\mathbb{Q})\\cong\\mathbb{Z}/7\\mathbb{Z}$?",
+      "id": "whole-polynomial-cyclic-order-seven",
+      "lean_fragment": "Nat.card p.Gal = 7 ∧ IsCyclic p.Gal",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f5f4637115c8d46f248105bb66e512d98de026b7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the cyclic group of order seven. It defines the entire domination polynomial by counting all dominating subsets by size and asks whether the rational splitting-field group has order seven and is cyclic.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno identify the cyclic group of order seven as a separate domination case in Table 1 of their 2026 paper. Their conditional obstruction in Corollary 5.4 uses M. R. Oboudi’s conjecture about graphs with real-rooted domination polynomials.",
+      "motivation": "The inverse Galois problem for domination polynomials asks which finite groups occur from the splitting fields of these graph polynomials over the rationals. Realizing the cyclic group of order seven would give a domination polynomial with only real roots and a splitting field of degree seven. The graph would refute Oboudi’s conjecture about graphs with real-rooted domination polynomials.",
+      "statement": "For a finite simple graph $G=(V,E)$, a subset $S\\subseteq V$ is dominating if every vertex in $V\\setminus S$ has a neighbor in $S$. Define its domination polynomial by\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ dominates }G}} X^{|S|}.$$\n\nDoes there exist a finite simple graph $G$ whose polynomial $D(G,X)$ has splitting field $L$ over $\\mathbb{Q}$ with $\\operatorname{Gal}(L/\\mathbb{Q})\\cong\\mathbb{Z}/7\\mathbb{Z}$?",
+      "title": "Can a domination polynomial have a cyclic Galois group of order seven?"
+    },
+    "zh": {
+      "contribution": "本形式化陈述固定七阶循环群的存在问题。它按大小统计有限简单图的全体支配集来定义整个支配多项式，并询问该多项式在有理数域上的分裂域伽罗瓦群能否兼具七阶和循环性。",
+      "credit": "José Luis Cosme-Álvarez 与 Adrián Zenteno 在其二零二六年论文表一中单列了七阶循环群的支配多项式情形。两人在推论五点四中的条件性排除结论使用了 M. R. Oboudi 关于支配多项式实根的猜想。",
+      "motivation": "支配多项式的逆伽罗瓦问题考察哪些有限群能由这类图多项式在有理数域上的分裂域实现。实现七阶循环群的支配多项式将只有实根，且分裂域次数为七。相应的图将给出 Oboudi 关于支配多项式仅有实根的图之刻画猜想的反例。",
+      "statement": "设 $G=(V,E)$ 为有限简单图。若 $V\\setminus S$ 中的每个顶点都在 $S$ 中有邻点，则称 $S\\subseteq V$ 为支配集。其支配多项式定义为\n$$D(G,X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\text{ 为 }G\\text{ 的支配集}}} X^{|S|}.$$\n\n是否存在有限简单图 $G$，使得 $D(G,X)$ 在 $\\mathbb{Q}$ 上的分裂域 $L$ 满足 $\\operatorname{Gal}(L/\\mathbb{Q})\\cong\\mathbb{Z}/7\\mathbb{Z}$？",
+      "title": "支配多项式的伽罗瓦群可以是七阶循环群吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024749-4B8D-CyclicOrderSevenGaloisGroupOfADominationPolynomial",
+  "review_scope": {
+    "boundary_cases": "The empty graph gives the constant one and the one-vertex graph gives the indeterminate. Both have trivial Galois group. Omitting a rational linear factor preserves the splitting field.",
+    "correspondence": {
+      "conclusion": "The proposition asks for a graph whose full domination polynomial has rational splitting-field Galois group cyclic of order seven.",
+      "correspondence": "Lean labels the vertices, filters their powerset by exactly the domination predicate and sums the monomials weighted by subset size. Cardinality seven and cyclicity give the stated group type.",
+      "definitions": "Section 4 counts dominating vertex subsets by size. Section 2 takes the automorphisms of the splitting field of the polynomial over the rationals.",
+      "hypotheses": "The finite simple graph may have any vertex count and may be disconnected. The coefficients are viewed over the rationals.",
+      "reviewer": "site-review-7IwUzSLEMfW7WgyYLHb2TbeWXNNMY2WWtiURfv-Zc7Q",
+      "scope": "The authors identify this case in Table 1. A positive realization would answer the broad existential part of Question 4 affirmatively. A negative result for this group would leave the other odd-order cases open.",
+      "source_statement": "Table 1 explicitly isolates the cyclic group of order seven in the domination column within the summary of realizations and open cases. The row specifies one case of Question 4."
+    },
+    "dependencies": "Mathlib provides simple graphs, finite sums, rational polynomials and the splitting-field Galois group. The paper uses Oboudi’s conjecture as a separate premise for its conditional obstruction.",
+    "domains": "The number of vertices is a natural number, the graph is simple and undirected, and the polynomial and its splitting field are considered over the rationals.",
+    "nonvacuity": "Every graph has a dominating set given by all its vertices. Its unique highest-degree summand makes the resulting polynomial monic and nonzero.",
+    "preparer": "site-publication-f5f4637115c8d46f248105bb66e512d98de026b7",
+    "reviewer": "site-review-7IwUzSLEMfW7WgyYLHb2TbeWXNNMY2WWtiURfv-Zc7Q",
+    "source_sha256": "df507cd0bedc8353750fde1f3edb80f7f1e39f40ccbba8efc4a5285d0ef46e1c",
+    "target_digest": "0ac2c8ae25d680d092de64e87e4a26a209b67466eccf19f8168ec465b9d25607"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Section 6, Table 1, domination entry for the cyclic group of order seven and accompanying legend, page 17. This is a case of Question 4 in Section 5, page 15.",
+    "path": "README.md",
+    "prior_credit": "Cosme-Álvarez and Zenteno single out the domination case for the cyclic group of order seven in Table 1. Their conditional obstruction in Corollary 5.4 uses Oboudi’s conjecture on graphs whose domination polynomials have only real roots.",
+    "revision": "f5f4637115c8d46f248105bb66e512d98de026b7",
+    "sha256": "df507cd0bedc8353750fde1f3edb80f7f1e39f40ccbba8efc4a5285d0ef46e1c"
+  },
+  "source_digest": "df507cd0bedc8353750fde1f3edb80f7f1e39f40ccbba8efc4a5285d0ef46e1c",
+  "sources": {
+    "README.md": {
+      "sha256": "df507cd0bedc8353750fde1f3edb80f7f1e39f40ccbba8efc4a5285d0ef46e1c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    let p : Polynomial ℚ :=\n      ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset.filter\n        (fun S => ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w),\n        (Polynomial.X : Polynomial ℚ) ^ S.card\n    Nat.card p.Gal = 7 ∧ IsCyclic p.Gal\n",
+    "state": "preparing",
+    "target_digest": "0ac2c8ae25d680d092de64e87e4a26a209b67466eccf19f8168ec465b9d25607"
+  },
+  "target_id": "proposition"
+}
